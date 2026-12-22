@@ -1,0 +1,11 @@
+plugins {
+    id 'com.android.application' version '9.2.1' apply false
+    id 'org.jetbrains.kotlin.android' version '2.2.0' apply false
+    id 'com.facebook.react' version '0.87.1' apply false
+}
+
+ext {
+    compileSdkVersion = 35
+    targetSdkVersion = 35
+    minSdkVersion = 24
+}

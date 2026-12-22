@@ -1,0 +1,41 @@
+{
+  "name": "olo-runners",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "start": "react-native start",
+    "lint": "eslint .",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@react-native/gradle-plugin": "0.87.1",
+    "react": "19.2.3",
+    "react-native": "0.87.1",
+    "react-native-geolocation-service": "5.3.1",
+    "react-native-webview": "13.16.0",
+    "react-native-qrcode-svg": "^6.3.21",
+    "react-native-svg": "^15.15.1",
+    "react-native-safe-area-context": "^5.6.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "7.28.3",
+    "@babel/runtime": "7.28.4",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native/babel-preset": "0.87.1",
+    "@react-native/eslint-config": "0.87.1",
+    "@react-native/metro-config": "0.87.1",
+    "@react-native/typescript-config": "0.87.1",
+    "@types/react": "19.2.2",
+    "@types/react-test-renderer": "19.1.0",
+    "eslint": "8.57.1",
+    "jest": "29.7.0",
+    "prettier": "2.8.8",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

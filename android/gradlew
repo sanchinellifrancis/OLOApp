@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+GRADLE_VERSION=9.4.1
+GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
+DIST_DIR="$GRADLE_USER_HOME/wrapper/dists/gradle-$GRADLE_VERSION-bin"
+GRADLE_DIR="$DIST_DIR/gradle-$GRADLE_VERSION"
+GRADLE_ZIP="$DIST_DIR/gradle-$GRADLE_VERSION-bin.zip"
+mkdir -p "$DIST_DIR"
+if [ ! -x "$GRADLE_DIR/bin/gradle" ]; then
+  if [ ! -f "$GRADLE_ZIP" ]; then
+    echo "Downloading Gradle $GRADLE_VERSION..."
+    curl -fL --retry 3 --connect-timeout 20 -o "$GRADLE_ZIP" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+  fi
+  TMP_DIR="$DIST_DIR/.extract-$$"
+  rm -rf "$TMP_DIR"
+  mkdir -p "$TMP_DIR"
+  unzip -q "$GRADLE_ZIP" -d "$TMP_DIR"
+  rm -rf "$GRADLE_DIR"
+  mv "$TMP_DIR/gradle-$GRADLE_VERSION" "$GRADLE_DIR"
+  rm -rf "$TMP_DIR"
+fi
+exec "$GRADLE_DIR/bin/gradle" "$@"

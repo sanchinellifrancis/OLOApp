@@ -1,0 +1,3 @@
+import React from 'react';
+import {ScrollView,Text,TouchableOpacity,View} from '../theme/ThemedPrimitives';;import {s} from '../theme/styles';
+export function ZoneSelector({items,labels={},selected,onSelect}:{labels?:Record<string,string>;items:[string,string,string][];selected:string;onSelect:(x:string)=>void}){return <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.zones}>{items.map(([z,sub,dot])=><TouchableOpacity key={z} style={[s.zone,selected===z&&s.zoneOn]} onPress={()=>onSelect(z)}><View style={s.zoneTitleRow}><View style={[s.zoneDot,{backgroundColor:dot}]}/><Text style={s.zoneTitle}>{labels[z]||z}</Text></View><Text style={s.zoneSub}>{sub}</Text></TouchableOpacity>)}</ScrollView>}
